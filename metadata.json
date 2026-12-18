@@ -1,0 +1,6 @@
+{
+  "name": "netra",
+  "description": "Border checkpoint human and multi-document identity verification system with live camera biometric scanning.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

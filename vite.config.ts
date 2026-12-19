@@ -12,6 +12,10 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 3000,
       host: '0.0.0.0',
+      // Forward /api calls to the Express server (see server/).
+      proxy: {
+        '/api': `http://localhost:${env.API_PORT || 4000}`,
+      },
     },
   };
 });

@@ -34,17 +34,19 @@
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --bg: #f6f8fa;
+  --bg: #f4f6ff;
   --surface: #ffffff;
   --surface-muted: #f1f4f8;
   --text: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --border: #dfe5ec;
+  --border: #e0e5f2;
   --border-strong: #cbd5e1;
 
-  --primary: #0f172a;
-  --primary-hover: #1e293b;
+  --primary: #4338ca;
+  --primary-hover: #3730a3;
+  --accent: #06b6d4;
+  --brand-gradient: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #06b6d4);
   --primary-text: #ffffff;
 
   --pass-bg: #ecfdf5;
@@ -144,12 +146,13 @@ img {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: var(--primary);
+  background: var(--brand-gradient);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
 }
 
 .brand-title {
@@ -209,7 +212,7 @@ img {
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  background: var(--primary);
+  background: var(--brand-gradient);
   color: var(--primary-text);
   font-size: 0.875rem;
   font-weight: 700;
@@ -1047,6 +1050,144 @@ img {
   }
   50% {
     opacity: 0.35;
+  }
+}
+
+/* Console polish: colour, entrance + hover motion */
+.topbar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(99, 102, 241, 0.08);
+}
+
+.topbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--brand-gradient);
+  opacity: 0.8;
+}
+
+.brand-link {
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.brand-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.brand-link:hover .brand-mark {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.brand-mark {
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.main-container > .step-card,
+.main-container > .verify-bar,
+.main-container > .inline-alert {
+  animation: console-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.main-container > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.main-container > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.step-card {
+  transition: box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.step-card:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 18px 40px -26px rgba(79, 70, 229, 0.4);
+}
+
+.upload-tile:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background: #eef2ff;
+  box-shadow: 0 12px 24px -14px rgba(79, 70, 229, 0.5);
+}
+
+.upload-tile.drag-over {
+  transform: scale(1.03);
+  background: #e0e7ff;
+  border-color: var(--primary);
+}
+
+.upload-tile.has-file {
+  border-style: solid;
+  border-color: #6ee7b7;
+  background: var(--pass-bg);
+}
+
+.btn {
+  transition: transform 160ms ease, box-shadow 200ms ease, background-color 160ms ease,
+    border-color 160ms ease, opacity 160ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-primary {
+  background: var(--brand-gradient);
+  background-size: 160% 100%;
+  border-color: transparent;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-gradient);
+  background-size: 160% 100%;
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(99, 102, 241, 0.7);
+}
+
+.report-card,
+.verdict-banner,
+.uploaded-list > * {
+  animation: console-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes console-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .spin {
+    animation: none;
   }
 }
 

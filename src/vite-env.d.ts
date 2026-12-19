@@ -5,3 +5,7 @@ declare namespace NodeJS {
     GEMINI_API_KEY?: string;
   }
 }
+
+interface ImportMetaEnv {
+  readonly VITE_API_ENABLED?: string;
+}

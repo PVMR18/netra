@@ -1,10 +1,11 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   BookOpen,
   Car,
   CheckCircle2,
   CreditCard,
+  Home,
   Loader2,
   RotateCcw,
   Shield,
@@ -32,6 +33,14 @@ import {
 import { DocumentSlotCard } from './components/DocumentSlotCard';
 import { LiveCameraScanner } from './components/LiveCameraScanner';
 import { VerificationReportView } from './components/VerificationReportView';
+import Landing from './components/Landing';
+import { saveInspection } from './api/inspectionApi';
+
+type View = 'landing' | 'console';
+
+function viewFromHash(): View {
+  return window.location.hash === '#console' ? 'console' : 'landing';
+}
 
 function createSessionId(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -57,7 +66,7 @@ function DocumentTypeIcon({ type }: { type: DocumentType }) {
   }
 }
 
-export default function App() {
+function Console({ onHome }: { onHome: () => void }) {
   const [sessionId, setSessionId] = useState<string>(() => createSessionId());
   const [documents, setDocuments] = useState<UploadedDocument[]>([]);
   const [liveCapture, setLiveCapture] = useState<LiveCapture | null>(null);
@@ -213,6 +222,7 @@ export default function App() {
       });
 
       setReport(generated);
+      void saveInspection(generated, readyDocs);
       window.setTimeout(() => {
         reportAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 80);
@@ -232,7 +242,7 @@ export default function App() {
       {/* Minimal Header */}
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand">
+          <button type="button" className="brand brand-link" onClick={onHome} aria-label="Back to home page">
             <div className="brand-mark" aria-hidden="true">
               <Shield size={18} />
             </div>
@@ -240,12 +250,16 @@ export default function App() {
               <h1 className="brand-title">NETRA</h1>
               <p className="brand-subtitle">Border Checkpoint Verification</p>
             </div>
-          </div>
+          </button>
 
           <div className="topbar-right no-print">
             <span className="session-badge mono" title="Current inspection session">
               {sessionId}
             </span>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onHome}>
+              <Home size={15} />
+              Home
+            </button>
             <button
               type="button"
               className="btn btn-ghost btn-sm"
@@ -423,5 +437,31 @@ export default function App() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function App() {
+  const [view, setView] = useState<View>(viewFromHash);
+
+  useEffect(() => {
+    const onHashChange = () => setView(viewFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Always start a new page at the top.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [view]);
+
+  const goTo = (next: View) => {
+    window.location.hash = next === 'console' ? '#console' : '';
+    setView(next);
+  };
+
+  return view === 'console' ? (
+    <Console onHome={() => goTo('landing')} />
+  ) : (
+    <Landing onLaunch={() => goTo('console')} />
   );
 }
